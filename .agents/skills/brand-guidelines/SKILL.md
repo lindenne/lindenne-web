@@ -24,7 +24,10 @@ and photos, but its type is about twice too large and it has no motion.
 ## Logo
 
 - The wordmark is **Lindenne** set in Belleza, in ink or white. It leads everywhere.
-- For app icons and avatars only, use the **L** alone: ink on Blossom, or Blossom on ink.
+- For app icons and avatars only, use the **carved L**: `brand/logo-carved-ink.svg`. Each stroke
+  has a lit side and a shaded side, like a letter cut with a chisel.
+- `brand/logo-carved-green.svg` is for large uses only, such as a poster or banner. It fades when small.
+- Do not redraw the carved L, change its two tones, or place it next to the wordmark.
 - Do not add a symbol, outline, gradient or tagline to the wordmark.
 - Products keep their own name and look. Lindenne signs underneath: "by Lindenne".
 
