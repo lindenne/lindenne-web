@@ -1,0 +1,28 @@
+:root {
+  color-scheme: light;
+
+  --brand-blossom: #c7c9a0;
+
+  --bg-canvas: #ffffff;
+  --bg-subtle: #eff1e9;
+  --bg-ink: #1b2117;
+
+  --border-default: #d5d9cb;
+
+  --ink-primary: #1b2117;
+  --ink-secondary: #5c6352;
+  --ink-inverse: #ffffff;
+
+  --product-first-bell: #1b2e4e;
+  --product-veripage: #b18274;
+}
+
+/* Grey text is too faint on Blossom, so supporting text turns to full ink there. */
+[data-band="blossom"] {
+  --ink-secondary: #1b2117;
+}
+
+[data-band="ink"] {
+  --ink-primary: var(--ink-inverse);
+  --ink-secondary: var(--brand-blossom);
+}

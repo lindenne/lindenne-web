@@ -1,0 +1,117 @@
+/* The top bar and motion match First Bell. Everything is still when reduced motion is on. */
+
+.top-bar {
+  max-width: min(87.5rem, 100vw);
+  padding: 1.25rem;
+  border: 1px solid transparent;
+  border-radius: 0.75rem;
+  transition:
+    max-width 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    padding 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 250ms ease,
+    border-color 250ms ease;
+}
+
+@media (min-width: 48rem) {
+  .top-bar {
+    padding: 1.5rem 2rem;
+  }
+}
+
+.top-bar[data-scrolled="true"] {
+  max-width: min(var(--top-bar-width), 100vw - 1.5rem);
+  padding: 0.375rem 0.375rem 0.375rem 1rem;
+  transform: translateY(0.75rem);
+  border-color: color-mix(in oklab, var(--border-default) 60%, transparent);
+  background-color: color-mix(in oklab, var(--bg-canvas) 82%, transparent);
+  backdrop-filter: blur(40px);
+}
+
+.menu-panel {
+  opacity: 0;
+  visibility: hidden;
+  filter: blur(6px);
+  transition:
+    opacity 200ms ease,
+    filter 200ms ease,
+    visibility 200ms;
+}
+
+.menu-panel[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  filter: blur(0);
+}
+
+.reveal {
+  transition:
+    opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Without scripts nothing would reveal the content, so it starts visible. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .reveal[data-visible="false"] {
+    opacity: 0;
+    filter: blur(9px);
+    transform: translateY(1.25rem);
+  }
+}
+
+.photo-settle {
+  transition: transform 1800ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal[data-visible="false"] .photo-settle {
+  transform: scale(1.08);
+}
+
+@media (hover: hover) {
+  .frame:hover .photo-settle {
+    transform: scale(1.025);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .hero-enter {
+    animation: hero-enter 1200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-settle {
+    animation: hero-settle 2400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .top-bar,
+  .menu-panel,
+  .reveal,
+  .photo-settle {
+    transition: none;
+  }
+
+  .reveal[data-visible="false"] .photo-settle,
+  .frame:hover .photo-settle {
+    transform: none;
+  }
+}
+
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    filter: blur(12px);
+    transform: translateY(1rem);
+  }
+}
+
+@keyframes hero-settle {
+  from {
+    transform: scale(1.08);
+  }
+}
